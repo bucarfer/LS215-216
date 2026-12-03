@@ -69,3 +69,24 @@ longestSentence("$#@*$%, he mumbled. What's up?");
 // Four score and seven years ago our fathers brought forth on this continent a new nation, conceived in liberty, and dedicated to the proposition that all men are created equal.
 
 // The longest sentence has 30 words.
+
+// LS solution
+
+function longestSentence(text) {
+  let sentenceArray = text.match(/[^ .!?]+[^.!?]*[.?!]/g);
+
+  let longest = sentenceArray.reduce((longest, currentSentence) => {
+    if (wordCount(longest) > wordCount(currentSentence)) {
+      return longest;
+    } else {
+      return currentSentence;
+    }
+  });
+
+  console.log(longest);
+  console.log('The longest sentence has ' + String(wordCount(longest)) + ' words.');
+}
+
+function wordCount(sentence) {
+  return sentence.split(/\s+/).length;
+}
