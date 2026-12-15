@@ -30,19 +30,12 @@ console.log(fibonacci(75));
 
 // LS solution
 
-function fibonacci(n) {
-  if (n <= 2) {
-    return 1;
+function fibonacci(nth) {
+  let previousTwo = [1, 1];
+
+  for (let counter = 3; counter <= nth; counter += 1) {
+    previousTwo = [previousTwo[1], previousTwo[0] + previousTwo[1]];
   }
 
-  let previous = 1;
-  let current = 1;
-
-  for (let count = 3; count <= n; count += 1) {
-    let next = previous + current;
-    previous = current;
-    current = next;
-  }
-
-  return current;
+  return previousTwo[1];
 }
